@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YilReja — 1 yillik reja va byudjet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="wrap top">
+    <div>
+      <h1>YilReja <span id="year-label"></span></h1>
+      <p id="atmosphere-label" class="sub"></p>
+    </div>
+    <div class="top-actions">
+      <input id="sim-date" type="date" aria-label="Sana" />
+      <button id="notify-btn" type="button" class="ghost">Eslatmani yoqish</button>
+      <button id="export-btn" type="button" class="ghost">JSON eksport</button>
+      <label class="file-btn">
+        JSON import
+        <input id="import-input" type="file" accept="application/json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section id="due-banner" class="card full due" hidden></section>
+
+    <section class="card">
+      <h2>Reja yoki tadbir qo‘shish</h2>
+      <form id="plan-form" class="stack">
+        <input id="plan-title" type="text" placeholder="Masalan: Onamning tug‘ilgan kuni" maxlength="100" required />
+        <div class="row">
+          <select id="plan-kind" aria-label="Turi">
+            <option value="goal">Maqsad</option>
+            <option value="routine">Kun tartibi</option>
+            <option value="birthday">Tug‘ilgan kun</option>
+            <option value="event">Tadbir</option>
+          </select>
+          <select id="plan-repeat" aria-label="Takrorlanish">
+            <option value="once">Bir marta</option>
+            <option value="daily">Har kuni</option>
+            <option value="weekly">Har hafta</option>
+            <option value="yearly">Har yili</option>
+          </select>
+        </div>
+        <div class="row">
+          <input id="plan-date" type="date" required />
+          <input id="plan-time" type="time" value="09:00" />
+        </div>
+        <button type="submit">Rejaga qo‘shish</button>
+      </form>
+
+      <h3>Tanlangan kundagi eslatmalar</h3>
+      <ul id="due-list" class="list"></ul>
+
+      <h3>Barcha rejalar</h3>
+      <ul id="plan-list" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Oylik daromad va xarajat (UZS)</h2>
+      <form id="income-form" class="row">
+        <input id="monthly-income" type="number" min="0" step="10000" placeholder="Oylik daromad" required />
+        <button type="submit">Saqlash</button>
+      </form>
+
+      <div class="kpis">
+        <div class="kpi"><small>Oylik daromad</small><strong id="kpi-m-in">0</strong></div>
+        <div class="kpi"><small>Oylik xarajat</small><strong id="kpi-m-out">0</strong></div>
+        <div class="kpi"><small>Oylik qoldiq</small><strong id="kpi-m-net">0</strong></div>
+        <div class="kpi"><small>Yillik daromad</small><strong id="kpi-y-in">0</strong></div>
+        <div class="kpi"><small>Yillik xarajat</small><strong id="kpi-y-out">0</strong></div>
+        <div class="kpi"><small>Yillik qoldiq</small><strong id="kpi-y-net">0</strong></div>
+      </div>
+
+      <form id="expense-form" class="stack">
+        <input id="exp-title" type="text" placeholder="Xarajat nomi (ijara, ovqat...)" maxlength="80" required />
+        <div class="row">
+          <input id="exp-amount" type="number" min="1" step="1000" placeholder="Summa (so‘m)" required />
+          <input id="exp-date" type="date" required />
+          <select id="exp-category" aria-label="Xarajat toifasi">
+            <option value="ijara">Ijara</option>
+            <option value="ovqat">Ovqat</option>
+            <option value="transport">Transport</option>
+            <option value="kommunal">Kommunal</option>
+            <option value="soglik">Sog‘liq</option>
+            <option value="boshqa">Boshqa</option>
+          </select>
+        </div>
+        <label class="check">
+          <input id="exp-recurring" type="checkbox" />
+          Har oy takrorlanadigan xarajat
+        </label>
+        <button type="submit">Xarajat qo‘shish</button>
+      </form>
+
+      <h3>Shu oydagi xarajatlar</h3>
+      <ul id="expense-list" class="list"></ul>
+
+      <h3>Toifalar bo‘yicha ulush</h3>
+      <ul id="category-list" class="list"></ul>
+    </section>
+
+    <section class="card full">
+      <h2>12 oylik kalendar</h2>
+      <div id="year-calendar" class="months"></div>
+
+      <h3 id="month-grid-title">Kunma-kun kalendar</h3>
+      <div id="month-grid" class="day-grid"></div>
+
+      <h3>Oylik daromad va xarajat grafigi</h3>
+      <div id="budget-chart" class="chart-wrap"></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
